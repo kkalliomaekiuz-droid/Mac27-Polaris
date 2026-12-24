@@ -28,6 +28,10 @@ This project contains no complete Apple drivers. They are taken from your own Ta
 
 If macOS blocks the app: System Settings > Privacy & Security > Open Anyway.
 
+If you also use MacOS 27 fixes, use the same version of both apps.
+
+To update, open the new version in Tahoe and click **Install** again.
+
 ## Undo
 Start Tahoe, open the app, choose the volume and click **Reset**. Replaced files are renamed, not deleted.
 
