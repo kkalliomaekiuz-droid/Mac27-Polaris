@@ -1,0 +1,6 @@
+{"titel": "Mac27 Polaris", "satz": "Full graphics acceleration for RX 460 to RX 590 on macOS 27", "motor": "motor-polaris.sh", "kdk": true, "symbol": "cpu",
+"teile":[
+{"id": "treiber", "name": "Graphics drivers from Tahoe", "text": "Metal, OpenGL and video, works with every Tahoe version", "symbol": "cube.transparent"},
+{"id": "kexte", "name": "Kexts from the KDK", "text": "Rebuilds the AMD kexts for the macOS 27 kernel", "symbol": "shippingbox"},
+{"id": "bild", "name": "Display and colors", "text": "GPU drawing, correct colors, turns off HDR like Tahoe", "symbol": "display"},
+{"id": "glas", "name": "Glass without flicker", "text": "Liquid Glass stays steady while scrolling", "symbol": "drop.halffull"}]}
