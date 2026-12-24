@@ -2,6 +2,8 @@
 
 Graphics acceleration for AMD Polaris cards on macOS 27.2 "Golden Gate", installed with NullMoth's Liberator.
 
+![macOS 27.2 desktop with Liquid Glass on an RX 570](screenshot.jpg)
+
 Not made by or affiliated with NullMoth, Apple or AMD.
 
 ## What it does
