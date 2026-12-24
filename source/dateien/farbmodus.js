@@ -1,5 +1,6 @@
 // Schaltet HDR aus (macOS 27 startet manchmal mit HDR10, dann sind die Farben grell; Tahoe nutzt SDR) und den Hauptmonitor von 10 auf 8 Bit:
-// gleiche Aufloesung, gleiche Hz, nur fuer diese Sitzung. Argument "signal-hdr": die Karte sendet laut ioreg HDR.
+// gleiche Aufloesung, gleiche Hz, nur fuer diese Sitzung. Argument "signal-hdr": das Bild ist HDR, auch wenn der HDR-Schalter "aus" meldet.
+// Argument "pruefe": meldet nur, ob das Bild gerade HDR ist. ioreg "startup-timing" taugt dafuer nicht, es zeigt nur den Stand beim Start.
 // Mit dem Argument "probe" wird alles vorbereitet und dann verworfen.
 ObjC.import('CoreGraphics'); ObjC.import('Foundation');
 ObjC.bindFunction('CGSMainDisplayID',['unsigned int',[]]);
@@ -26,7 +27,17 @@ function hdrAus(f,D,signal,probe,warte){ // f: die drei Funktionen, zum Pruefen 
   if(!an){f.setze(D,true);warte(3)} // Signal ist HDR, macOS haelt es fuer aus: einmal an und wieder aus
   f.setze(D,false);warte(3);return f.an(D)?'HDR bleibt an':'HDR ausgeschaltet'
 }
+function pruefe(){ // HDR: der Bildschirm kann heller als Weiss (EDR ueber 1). Jede Messung braucht einen neuen Prozess.
+  ObjC.import('AppKit');const D=$.CGSMainDisplayID(),l=$.NSScreen.screens;
+  for(let i=0;i<l.count;i++){
+    const s=l.objectAtIndex(i);if(s.deviceDescription.objectForKey('NSScreenNumber').js!=D)continue;
+    const e=s.maximumPotentialExtendedDynamicRangeColorComponentValue;if(!(e>=1))break;
+    return (e>1.01?'HDR':'SDR')+' (EDR '+e.toFixed(2)+', Profil '+s.colorSpace.localizedName.js+')'
+  }
+  return 'unbekannt'
+}
 function run(argv){
+  if(argv.indexOf('pruefe')>=0){try{return pruefe()}catch(e){return 'unbekannt ('+e+')'}}
   const probe=argv.indexOf('probe')>=0,D=$.CGSMainDisplayID(),p=buf(8);let h;
   try{h=hdrAus({kann:d=>!!$.SLSDisplaySupportsHDRMode(d),an:d=>!!$.SLSDisplayIsHDRModeEnabled(d),setze:(d,w)=>$.SLSDisplaySetHDRModeEnabled(d,w)},D,argv.indexOf('signal-hdr')>=0,probe,delay)}catch(e){h='HDR unbekannt ('+e+')'}
   return h+'; '+bit8(D,p,probe)
